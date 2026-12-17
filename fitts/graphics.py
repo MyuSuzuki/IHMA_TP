@@ -202,7 +202,7 @@ def draw_task(task):
 		glCallList(_task_id)
 
 
-def draw_lens(technique, task):
+def draw_lens(technique, task, colors=None):
 	"""Draw a clipped, fixed lens using the existing target renderer."""
 	x, y = technique.lens_center
 	half = technique.LENS_SIZE/2.
@@ -221,6 +221,8 @@ def draw_lens(technique, task):
 		technique.feedback()
 		for index, target in zip(technique.lens_indices, technique.lens_targets):
 			color = TARGET_COLOR if task.distractors[index] == task.target else DISTRACTOR_COLOR
+			if colors:
+				color = colors[index]
 			draw_target(task.dimension, *target, color=color)
 		glColor(*TEXT_COLOR)
 		glLineWidth(1.)
